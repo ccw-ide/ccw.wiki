@@ -1,0 +1,55 @@
+#Informal specifications for Leiningen Support
+
+##Introduction
+
+This first version of Leiningen Support targets maintaining the Java Build Path of the project synchronized with project.clj contents.
+
+##Details
+
+* Targets Leiningen 2
+ * because it's more powerful than Lein 1
+ * because it's almost ready
+ * because it will help spread adoption of Lein 2
+ * because Lein 2 is modular enough to be embedded in a Plugin
+
+* Embeds leiningen-core into an Eclipse Plug-in
+ * Will not require pre-existing install of Leiningen (good for Windows citizens)
+ * Will prevent user from choosing a particular version of Lein2
+
+* All dependencies in :dependencies key will be grouped into a Classpath Container
+
+* How should it control the Java Build Path ? 
+  1. Full control, e.g. everytime it is called for synchronization, clears the Java Build path, and add entries found in project.clj (classpath container + java source path, test source path, resource source path, classes/ compilation folder, etc.) ?
+  1. Work only by addition (thus if the user adds entries, they are preserved) => the problem is that if java source path change inside project.clj, the old java source path will not be removed automatically ...
+  1. Try the (risky) 'smart way' of only working by addition, but for the java build path entries which existed before in the previous known state of project.clj.
+
+My preference goes to "Full control", because I see Leiningen Support as a way to prevent the user from even opening the "Java Build Path" property again.
+
+##Several ways to get Leiningen Support
+
+It all depends on where you're starting from
+
+###Have an existing Java or Clojure Project in your workspace ?
+
+Use the Configure > Convert to Leiningen Project contextual menu on the project's node in the Package Explorer:
+
+(http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-configure-menu.png)
+
+###Have a freshly Leiningen project cloned from GitHub in your file system ?
+
+[TODO]
+
+##Configuration
+
+Global Preferences Page:
+
+(http://wiki.counterclockwise.googlecode.com/hg/images/lein-prefs2.png)
+
+
+Project Properties Page:
+
+(http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-menu.png)
+
+Project contextual Menu:
+
+(http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-properties.png)
