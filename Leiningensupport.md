@@ -2,7 +2,7 @@
 
 ##Introduction
 
-This first version of Leiningen Support targets maintaining the Java Build Path of the project synchronized with project.clj contents.
+This first version of Leiningen Support aims at maintaining on the user's behalf the project's classpath (e.g. Java Build Path), by keeping it synchronized with the project's project.clj file.
 
 ##Detail
 
