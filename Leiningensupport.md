@@ -4,7 +4,7 @@
 
 This first version of Leiningen Support targets maintaining the Java Build Path of the project synchronized with project.clj contents.
 
-##Details
+##Detail
 
 * Targets Leiningen 2
  * because it's more powerful than Lein 1
