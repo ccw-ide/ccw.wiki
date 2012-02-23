@@ -29,7 +29,7 @@ My preference goes to "Full control", because I see Leiningen Support as a way t
 
 It all depends on where you're starting from
 
-###Have an existing Java or Clojure Project in your workspace ?
+###Have an existing Blank or Java or Clojure Project in your workspace ?
 
 Use the Configure > Convert to Leiningen Project contextual menu on the project's node in the Package Explorer:
 
@@ -37,7 +37,10 @@ Use the Configure > Convert to Leiningen Project contextual menu on the project'
 
 ###Have a freshly Leiningen project cloned from GitHub in your file system ?
 
-[TODO]
+For a first version of the plugin:
+
+* Create a new project, but do not use the default path, rather go select the right path on the filesystem
+* Fall back to previous method for Blank projects ( Configure > Convert to Leiningen Project )
 
 ##Configuration
 
