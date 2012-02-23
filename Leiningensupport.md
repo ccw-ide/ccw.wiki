@@ -37,7 +37,7 @@ Use the Configure > Convert to Leiningen Project contextual menu on the project'
 
 ###Have a freshly Leiningen project cloned from GitHub in your file system ?
 
-For a first version of the plugin:
+In a first version of the plugin:
 
 * Create a new project, but do not use the default path, rather go select the right path on the filesystem
 * Fall back to previous method for Blank projects ( Configure > Convert to Leiningen Project )
