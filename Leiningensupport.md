@@ -33,7 +33,7 @@ It all depends on where you're starting from
 
 Use the Configure > Convert to Leiningen Project contextual menu on the project's node in the Package Explorer:
 
-(http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-configure-menu.png)
+![Project configure menu](http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-configure-menu.png)
 
 ###Have a freshly Leiningen project cloned from GitHub in your file system ?
 
@@ -43,13 +43,13 @@ Use the Configure > Convert to Leiningen Project contextual menu on the project'
 
 Global Preferences Page:
 
-(http://wiki.counterclockwise.googlecode.com/hg/images/lein-prefs2.png)
+![Global Preferences](http://wiki.counterclockwise.googlecode.com/hg/images/lein-prefs2.png)
 
 
 Project Properties Page:
 
-(http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-menu.png)
+![Project Properties](http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-properties.png)
 
 Project contextual Menu:
 
-(http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-properties.png)
+![Project Menu](http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-menu.png)
