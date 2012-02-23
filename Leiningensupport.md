@@ -46,10 +46,14 @@ In a first version of the plugin:
 
 Global Preferences Page:
 
+Not all these preferences will be available in a first version.
+
 ![Global Preferences](http://wiki.counterclockwise.googlecode.com/hg/images/lein-prefs2.png)
 
 
 Project Properties Page:
+
+The "Workspace resolution" stuff will probably not be available in a first version.
 
 ![Project Properties](http://wiki.counterclockwise.googlecode.com/hg/images/lein-project-properties.png)
 
