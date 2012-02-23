@@ -40,7 +40,7 @@ Use the Configure > Convert to Leiningen Project contextual menu on the project'
 In a first version of the plugin:
 
 * Create a new project, but do not use the default path, rather go select the right path on the filesystem
-* Fall back to previous method for Blank projects ( Configure > Convert to Leiningen Project )
+* Add Leiningen support via ( Configure > Convert to Leiningen Project )
 
 ##Configuration
 
