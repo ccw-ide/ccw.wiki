@@ -14,7 +14,7 @@ This first version of Leiningen Support aims at maintaining on the user's behalf
 
 * Embeds leiningen-core into an Eclipse Plug-in
  * Will not require pre-existing install of Leiningen (good for Windows citizens)
- * Will prevent user from choosing a particular version of Lein2
+ * Will free user from having to choose a particular version of Lein2
 
 * All dependencies in :dependencies key will be grouped into a Classpath Container
 
