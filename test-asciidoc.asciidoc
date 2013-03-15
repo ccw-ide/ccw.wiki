@@ -1,0 +1,18 @@
+A title
+--------
+
+I don't know ASCII doc much. But as far as I remember, people I value are finding it outstanding. 
+
+A subtitle
+~~~~~~~~~~~
+A URL: http://ccw.cgrand.net/updatesite/
+
+Another subtitle
+~~~~~~~~~~~~~~~~
+
+    Indented code, what will it produce ?
+    Let's see
+
+- ASCII doc is as readable as markdown
+- ASCII doc targets also technical documentation, presentations, etc
+- I like that it does not put too much emphasis on html
