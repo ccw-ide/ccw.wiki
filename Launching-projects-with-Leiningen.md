@@ -6,6 +6,8 @@ Replace "localhost" with "127.0.0.1" everywhere:
 - leiningen (TODO), 
 - nrepl (TODO)
 
+Can also be fixed by adding -Djava.net.preferIPv4Stack=true to eclipse.ini on Juno (Kepler provides this by default)
+
 ## Memory leak
 
 When closing a REPLView, one java process is also killed (the one shown in the Console View), but one additional process remains. 
