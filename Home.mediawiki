@@ -1,1 +1,2 @@
+* [[Launching-projects-with-Leiningen | Launching Projects with Leiningen]]
 * [[LeiningenSupport | Leiningen Support ideas]]
