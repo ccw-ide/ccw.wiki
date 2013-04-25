@@ -60,3 +60,9 @@ Say that we're working with project A, which has a leiningen dependency on proje
 - project B must then be taken into accounts by 2 components:
   - CCW itself which must then add project B as a dependency project in the Leiningen classpath container of project A. This will be useful for features of CCW which search the JDT classpath (open file, etc.)
   - Leiningen when it is called via CCW: there should be a way to add project B's exported classpath entries to project's :dependencies dynamically (not really on the filesystem, but via Leiningen update-in task, for instance)
+
+# Debugging
+
+- Should work from Leiningen launched projects (may not be as easy as expected, since Leiningen launches a separate JVM)
+
+- Should accept to go into the source files of dependencies (java files, clojure files) => need to download source dependencies as well as jar dependencies, and reference them properly in the leiningen classpath container
