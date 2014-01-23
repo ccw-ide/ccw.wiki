@@ -14,10 +14,10 @@ This will create a project called `om-tut` in the `Package Explorer View`. Selec
 This will start auto building so that recompiles will occur when you
 save a file. The first build will take a few seconds. Once the build
 has succeeded open `index.html` in your favorite browser (we recommend
-Google Chrome as it has excellent support for source maps). You should
+Google Chrome as it has excellent support for source maps). You can do this from Eclipse by right clicking on it and choosing `Open with ... > System Editor`. You should
 see an `h1` tag with the text content `Hello World!` in it.
 
-Open `src/om_tut/core.cljs` in Light Table. Change `:text` value of
+Open `src/om_tut/core.cljs`. In Eclipse you can type `Ctrl+Shift+R` (`Cmd+Shift+R` on a Mac) to open a `R`esource, and then type the file name (here `core.`) to filter the resources list. Change `:text` value of
 `app-state` to be something else other than `Hello World!`. Save the
 file. Refresh your browser and you should see the new contents.
 
