@@ -6,7 +6,10 @@ Create a new project named `om-tut` with the `File > New > Clojure Project` wiza
 - type `om-tut` in the `Project name:` field, 
 - type `mies-om` in the `Leiningen template:` field.
 
-This will create a project called `om-tut` in the `Package Explorer View`. Select the `om-tut` node, and then type `Alt+L L` to invoke the generic Leiningen launcher. Replace the selected text `<type>` with `cljsbuild auto om-tut` (the whole popup's text should then contain the text `om-tut $ lein cljsbuild auto om-tut`. Type `Enter` and wait a while for Leiningen to start and the popup to disappear.
+This will create a project called `om-tut` in the `Package Explorer View`. Select the `om-tut` node, and then type `Alt+L L` to invoke the generic Leiningen launcher.
+- Replace the selected text `<type>` with `cljsbuild auto om-tut`
+- the whole popup's text should then contain the text `om-tut $ lein cljsbuild auto om-tut`.
+- Type `Enter` and wait a while for Leiningen to start and the popup to disappear.
 
 This will start auto building so that recompiles will occur when you
 save a file. The first build will take a few seconds. Once the build
