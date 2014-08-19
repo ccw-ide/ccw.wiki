@@ -48,9 +48,10 @@ down performs ??? (rewind selection history?)
 
 ## Select children and narrow: down
 ```
-||(a b c)| -(es-down)> (||a b c|) -(es-down)> (||a b| c)  -(es-down)> (||a| b c)
+||(a b c)| -(es-down)> (||a b c|) -(es-down)> (||a| b c) -(es-down)> (| a b c)
+||((a b) c)| -(es-down)> (||(a b) c|) -(es-down)> -(es-down)> (||(a b)| c) -(es-down)> ((||a b|) c)
+ -(es-down)> ((||a| b) c) -(es-down)> ((| a b) c)
 ```
-(whether the "narrow toward cursor" behavior is useful is undecided)
 
 # With Cmd
 ## Move selected nodes: left/right
