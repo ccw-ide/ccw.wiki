@@ -8,7 +8,10 @@ The transition from normal mode to struct mode happens when a command establishe
 
 The transition from struct mode to normal mode happens when the user enters text or performs a text-altering non-struct command (eg paste).
 
-The biggest difference between normal mode and struct mode is the behaviour of the arrow keys. Here is how left works in struct mode:
+The biggest difference between normal mode and struct mode is the behaviour of the arrow keys. Here is how left works in struct mode.
+
+# Without modifier keys
+## Left/right: traversing leaves and insertion points
 
 ```
 (a |b|| c) -(left)> (a ||b| c) -(left)> (a | b c) -(left)> (||a| b c)
@@ -22,10 +25,39 @@ This sequence of lefts demonstrates several behaviours:
 
 right works in a symmetric manner.
 
+## Ascending the hierarchy: up
 up performs expand-up (which is usually mapped to `[CTRL/CMD][SHIFT][UP]`):
 
 ```
 (a b| c) -(up)> (a |b|| c) -(up)> (|a b c||) -(up)> |(a b c)||
 ```
-
+## TBD: down
 down performs TBD (rewind selection history? select children?)
+
+# With Shift
+## Expand/shrink selection: left/right
+## TBD: up/down
+
+# With Cmd
+## Move selected nodes: left/right
+```
+(a b ||c|) -> (a ||c| b) -> (||c| a b) -> ||c| (a b)
+(a ||b c|) -> (||b c| a) -> ||b c| (a)
+(a b) ||c| -> (a b ||c|) -> (a ||c| b) -> (||c| a b) -> ||c| (a b)
+```
+
+
+# ...
+```
+(|let [foo bar]|| (if a b c))
+move-right (4x)
+((if a b |let [foo bar]|| c))
+expand-right
+((if a b |let [foo bar] c||))
+wrap-list
+((if a b (|let [foo bar] c||)))
+up (3x)
+(|(if a b (let [foo bar] c))||)
+raise
+|(if a b (let [foo bar] c))||
+```
