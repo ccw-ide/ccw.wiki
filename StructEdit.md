@@ -27,7 +27,7 @@ right works in a symmetric manner.
 
 ## Up: move cursor to before/after the parent
 ```
-(a b (d ||e|) f) -(up)> (a b | (d e) f) -(up)> (a b (d e) f) |
+(a b (d ||e|) f) -(up)> (a b | (d e) f) -(up)> | (a b (d e) f)
 (a b (d |e||) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f) | 
 ```
 Those examples demonstrate that the bias must be stored and can't be always reconstructed from the selection (when it's collapsed right after a move left/right for example).
