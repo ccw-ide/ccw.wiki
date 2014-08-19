@@ -31,7 +31,6 @@ right works in a symmetric manner.
 (a b (d |e||) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f) | 
 ```
 Those examples demonstrate that the bias must be stored and can't be always reconstructed from the selection (when it's collapsed right after a move left/right for example).
-```
 
 ## TBD: down
 down performs ??? (rewind selection history?)
