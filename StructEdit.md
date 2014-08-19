@@ -39,7 +39,7 @@ down performs ??? (rewind selection history?)
 # With Shift
 ## Expand/shrink selection: left/right
 ```
-(a ||b| c) -(ch-left)> (||a b| c) -(right)> (|a b|| c) -(ch-right)> (|a b c||) -(ch-left)> (a |b c||) 
+(a ||b| c) -(ch-left)> (||a b| c) -(right)> (|a b|| c) -(ch-right)> (|a b c||) -(ch-left)> (|a b|| c) 
 ```
 
 ## Expand: up
