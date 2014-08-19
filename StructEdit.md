@@ -38,26 +38,32 @@ down performs ??? (rewind selection history?)
 # With Shift
 ## Expand/shrink selection: left/right
 ```
-(a ||b| c) -(ch-left)> (||a b| c) -(right)> (|a b|| c) -(ch-right)> (|a b c||) -(ch-left)> (|a b|| c) 
+(a ||b| c) -(es-left)> (||a b| c) -(right)> (|a b|| c) -(es-right)> (|a b c||) -(es-left)> (|a b|| c) 
 ```
 
 ## Expand: up
 ```
-(a b| c) -(up)> (a |b|| c) -(up)> (|a b c||) -(up)> |(a b c)||
+(a b| c) -(es-up)> (a |b|| c) -(es-up)> (|a b c||) -(es-up)> |(a b c)||
 ```
 
 ## Select children and narrow: down
 ```
-||(a b c)| -(down)> (||a b c|) -(down)> (||a b| c)  -(down)> (||a| b c)
+||(a b c)| -(es-down)> (||a b c|) -(es-down)> (||a b| c)  -(es-down)> (||a| b c)
 ```
 (whether the "narrow toward cursor" behavior is useful is undecided)
 
 # With Cmd
 ## Move selected nodes: left/right
 ```
-(a b ||c|) -> (a ||c| b) -> (||c| a b) -> ||c| (a b)
-(a ||b c|) -> (||b c| a) -> ||b c| (a)
-(a b) ||c| -> (a b ||c|) -> (a ||c| b) -> (||c| a b) -> ||c| (a b)
+(a b ||c|) -(mv-left)> (a ||c| b) -(mv-left)> (||c| a b) -(mv-left)> ||c| (a b)
+(a ||b c|) -(mv-left)> (||b c| a) -(mv-left)> ||b c| (a)
+(a b) ||c| -(mv-left)> (a b ||c|) -(mv-left)> (a ||c| b) -(mv-left)> (||c| a b) -(mv-left)> ||c| (a b)
+```
+## Move before/after parent
+```
+(a b) |c| -(mv-left)> (a b ||c|) -(mv-up)> ||c| (a b)
+(f (a b)) |c| -(mv-left)> (f (a b) ||c|) -(mv-left)> (f (a b ||c|)) -(mv-up)> (f ||c| (a b)) -(mv-up)> ||c| (f (a b)) ; the second mv-left is useless, just to illustrate that there's more than one way to do it
+(f (a b)) |c| -(mv-left)> (f (a b) ||c|) -(mv-up)> ||c| (f (a b))
 ```
 
 # Leafing through the structure
