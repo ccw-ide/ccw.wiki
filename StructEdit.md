@@ -49,7 +49,7 @@ down performs TBD (rewind selection history? select children?)
 # Leafing through the structure
 One controversial behavior of this proposal is that when the selection moves or the selected nodes are displaced it's done step by step because a traversal of leaves and insertion points is performed instead of trying to spare some moves by skipping whole branches at a time.
 
-This is by design because figuring out the hierarchical relation (what is the closest common ancestor between where the cursor is and where I want is the cursor) is hard – even with rainbow parenthesis.
+This is by design because figuring out the hierarchical relation (what is the closest common ancestor between where the cursor is and where I want it to be) is hard – even with rainbow parenthesis.
 
 This approach leverages the fact that keypress events repeat when the keys are kept down: you just keep left (or cmd+left) pressed until you arrives at the target position. Contrast that to aiming the common ancestor then issuing several commands to ascend the hierarchy, some to skip unrelated branches and then some last ones to descend and skip towards the target position.
 
