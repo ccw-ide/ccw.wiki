@@ -34,7 +34,7 @@ Those examples demonstrate that the bias must be stored and can't be always reco
 ```
 
 ## TBD: down
-down performs TBD (rewind selection history? select children?)
+down performs ??? (rewind selection history?)
 
 # With Shift
 ## Expand/shrink selection: left/right
