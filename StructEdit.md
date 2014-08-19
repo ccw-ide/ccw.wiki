@@ -25,18 +25,33 @@ This sequence of lefts demonstrates several behaviors:
 
 right works in a symmetric manner.
 
-## Ascending the hierarchy: up
-up performs expand-up (which is usually mapped to `[CTRL/CMD][SHIFT][UP]`):
+## Up: move cursor to before/after the parent
+```
+(a b (d ||e|) f) -(up)> (a b | (d e) f) -(up)> (a b (d e) f) |
+(a b (d |e||) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f) | 
+```
+Those examples demonstrate that the bias must be stored and can't be always reconstructed from the selection (when it's collapsed right after a move left/right for example).
+```
 
-```
-(a b| c) -(up)> (a |b|| c) -(up)> (|a b c||) -(up)> |(a b c)||
-```
 ## TBD: down
 down performs TBD (rewind selection history? select children?)
 
 # With Shift
 ## Expand/shrink selection: left/right
-## TBD: up/down
+```
+(a ||b| c) -(ch-left)> (||a b| c) -(right)> (|a b|| c) -(ch-right)> (|a b c||) -(ch-left)> (a |b c||) 
+```
+
+## Expand: up
+```
+(a b| c) -(up)> (a |b|| c) -(up)> (|a b c||) -(up)> |(a b c)||
+```
+
+## Select children and narrow: down
+```
+||(a b c)| -(down)> (||a b c|) -(down)> (||a b| c)  -(down)> (||a| b c)
+```
+(whether the "narrow toward cursor" behavior is useful is undecided)
 
 # With Cmd
 ## Move selected nodes: left/right
