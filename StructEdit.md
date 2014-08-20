@@ -1,4 +1,4 @@
-This document is a proposal for a more strict structedit. The term structedit is used instead of paredit because it does not try to emulate paredit.
+This document is a proposal for a more strict structural editor. The term structedit is used instead of paredit because it does not try to emulate paredit.
 
 In examples, vertical bars `|` are used to delimit selection, a double vertical bar `||` at one end of a selection indicates that the cursor is at this position.
 
