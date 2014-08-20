@@ -15,7 +15,7 @@ The biggest difference between normal mode and struct mode is the behaviour of t
 
 ```
 (a ¦b| c) -(left)> (a |b¦ c) -(left)> (a | b c) -(left)> (|a¦ b c)
--(left)> (¦ a b c) -(left)> | (a b c)
+-(left)> (| a b c) -(left)> | (a b c)
 ```
 
 This sequence of lefts demonstrates several behaviors:
@@ -48,9 +48,9 @@ down performs ??? (rewind selection history?)
 
 ## Select children and narrow: down
 ```
-|(a b c)¦ -(es-down)> (|a b c¦) -(es-down)> (|a¦ b c) -(es-down)> (¦ a b c)
+|(a b c)¦ -(es-down)> (|a b c¦) -(es-down)> (|a¦ b c) -(es-down)> (| a b c)
 |((a b) c)¦ -(es-down)> (|(a b) c¦) -(es-down)> -(es-down)> (|(a b)¦ c) -(es-down)> ((|a b¦) c)
- -(es-down)> ((|a¦ b) c) -(es-down)> ((¦ a b) c)
+ -(es-down)> ((|a¦ b) c) -(es-down)> ((| a b) c)
 ```
 
 # With Cmd
