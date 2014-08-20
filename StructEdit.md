@@ -1,6 +1,6 @@
 This document is a proposal for a more strict structural editor. The term structedit is used instead of paredit because it does not try to emulate paredit.
 
-In examples, vertical bars `|` are used to delimit selection, a double vertical bar `||` at one end of a selection indicates that the cursor is at this position.
+In examples, vertical bars `|` are used to delimit selection, one of the vertical bar may be replaced by a caret `^` to indicates that the cursor is at this position. (When only vertical bars are used the position of the cursor is left unspecified.)
 
 An editor with structedit is modal: it's either in normal mode or in struct mode.
 
@@ -14,21 +14,21 @@ The biggest difference between normal mode and struct mode is the behaviour of t
 ## Left/right: traversing leaves and insertion points
 
 ```
-(a |b|| c) -(left)> (a ||b| c) -(left)> (a | b c) -(left)> (||a| b c)
+(a |b^ c) -(left)> (a ^b| c) -(left)> (a | b c) -(left)> (^a| b c)
 -(left)> (| a b c) -(left)> | (a b c)
 ```
 
 This sequence of lefts demonstrates several behaviors:
-* `(a |b|| c) -(left)> (a ||b| c)` when the cursor is at the right end, it moves to the left end and the selection remains otherwise untouched,
-* `(a ||b| c) -(left)> (a | b c)` the selection is collapsed and the cursor set at an *insertion point* between the two siblings
-* `(a | b c) -(left)> (||a| b c)` the extra space previously inserted is removed and the next sibling is selected with the cursor on the left end
+* `(a |b^ c) -(left)> (a ^b| c)` when the cursor is at the right end, it moves to the left end and the selection remains otherwise untouched,
+* `(a ^b| c) -(left)> (a | b c)` the selection is collapsed and the cursor set at an *insertion point* between the two siblings
+* `(a | b c) -(left)> (^a| b c)` the extra space previously inserted is removed and the next sibling is selected with the cursor on the left end
 
 right works in a symmetric manner.
 
 ## Up: move cursor to before/after the parent
 ```
-(a b (d ||e|) f) -(up)> (a b | (d e) f) -(up)> | (a b (d e) f)
-(a b (d |e||) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f) | 
+(a b (d ^e|) f) -(up)> (a b | (d e) f) -(up)> | (a b (d e) f)
+(a b (d |e^) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f) | 
 ```
 Those examples demonstrate that the bias must be stored and can't be always reconstructed from the selection (when it's collapsed right after a move left/right for example).
 
@@ -38,33 +38,33 @@ down performs ??? (rewind selection history?)
 # With Shift
 ## Expand/shrink selection: left/right
 ```
-(a ||b| c) -(es-left)> (||a b| c) -(right)> (|a b|| c) -(es-right)> (|a b c||) -(es-left)> (|a b|| c) 
+(a ^b| c) -(es-left)> (^a b| c) -(right)> (|a b^ c) -(es-right)> (|a b c^) -(es-left)> (|a b^ c) 
 ```
 
 ## Expand: up
 ```
-(a b| c) -(es-up)> (a |b|| c) -(es-up)> (|a b c||) -(es-up)> |(a b c)||
+(a b| c) -(es-up)> (a |b^ c) -(es-up)> (|a b c^) -(es-up)> |(a b c)^
 ```
 
 ## Select children and narrow: down
 ```
-||(a b c)| -(es-down)> (||a b c|) -(es-down)> (||a| b c) -(es-down)> (| a b c)
-||((a b) c)| -(es-down)> (||(a b) c|) -(es-down)> -(es-down)> (||(a b)| c) -(es-down)> ((||a b|) c)
- -(es-down)> ((||a| b) c) -(es-down)> ((| a b) c)
+^(a b c)| -(es-down)> (^a b c|) -(es-down)> (^a| b c) -(es-down)> (| a b c)
+^((a b) c)| -(es-down)> (^(a b) c|) -(es-down)> -(es-down)> (^(a b)| c) -(es-down)> ((^a b|) c)
+ -(es-down)> ((^a| b) c) -(es-down)> ((| a b) c)
 ```
 
 # With Cmd
 ## Move selected nodes: left/right
 ```
-(a b ||c|) -(mv-left)> (a ||c| b) -(mv-left)> (||c| a b) -(mv-left)> ||c| (a b)
-(a ||b c|) -(mv-left)> (||b c| a) -(mv-left)> ||b c| (a)
-(a b) ||c| -(mv-left)> (a b ||c|) -(mv-left)> (a ||c| b) -(mv-left)> (||c| a b) -(mv-left)> ||c| (a b)
+(a b ^c|) -(mv-left)> (a ^c| b) -(mv-left)> (^c| a b) -(mv-left)> ^c| (a b)
+(a ^b c|) -(mv-left)> (^b c| a) -(mv-left)> ^b c| (a)
+(a b) ^c| -(mv-left)> (a b ^c|) -(mv-left)> (a ^c| b) -(mv-left)> (^c| a b) -(mv-left)> ^c| (a b)
 ```
 ## Move before/after parent
 ```
-(a b) |c| -(mv-left)> (a b ||c|) -(mv-up)> ||c| (a b)
-(f (a b)) |c| -(mv-left)> (f (a b) ||c|) -(mv-left)> (f (a b ||c|)) -(mv-up)> (f ||c| (a b)) -(mv-up)> ||c| (f (a b)) ; the second mv-left is useless, just to illustrate that there's more than one way to do it
-(f (a b)) |c| -(mv-left)> (f (a b) ||c|) -(mv-up)> ||c| (f (a b))
+(a b) |c| -(mv-left)> (a b ^c|) -(mv-up)> ^c| (a b)
+(f (a b)) |c| -(mv-left)> (f (a b) ^c|) -(mv-left)> (f (a b ^c|)) -(mv-up)> (f ^c| (a b)) -(mv-up)> ^c| (f (a b)) ; the second mv-left is useless, just to illustrate that there's more than one way to do it
+(f (a b)) |c| -(mv-left)> (f (a b) ^c|) -(mv-up)> ^c| (f (a b))
 ```
 
 # Leafing through the structure
@@ -78,15 +78,16 @@ This approach leverages the fact that keypress events repeat when the keys are k
 
 # ...
 ```
-(|let [foo bar]|| (if a b c))
+(|let [foo bar]^ (if a b c))
 move-right (4x)
-((if a b |let [foo bar]|| c))
+((if a b |let [foo bar]^ c))
 expand-right
-((if a b |let [foo bar] c||))
+((if a b |let [foo bar] c^))
 wrap-list
-((if a b (|let [foo bar] c||)))
+((if a b (|let [foo bar] c^)))
 up (3x)
-(|(if a b (let [foo bar] c))||)
+(|(if a b (let [foo bar] c))^)
 raise
-|(if a b (let [foo bar] c))||
+|(if a b (let [foo bar] c))^
 ```
+
