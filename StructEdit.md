@@ -49,6 +49,7 @@ down performs ??? (rewind selection history?)
 ## Select children and narrow: down
 ```
 |(a b c)¦ -(es-down)> (|a b c¦) -(es-down)> (|a¦ b c) -(es-down)> (| a b c)
+¦(a b c)| -(es-down)> (¦a b c|) -(es-down)> (a b ¦c|) -(es-down)> (a b c |)
 |((a b) c)¦ -(es-down)> (|(a b) c¦) -(es-down)> -(es-down)> (|(a b)¦ c) -(es-down)> ((|a b¦) c)
  -(es-down)> ((|a¦ b) c) -(es-down)> ((| a b) c)
 ```
@@ -74,7 +75,60 @@ This is by design because figuring out the hierarchical relation (what is the cl
 
 This approach leverages the fact that keypress events repeat when the keys are kept down: you just keep left (or cmd+left) pressed until you arrives at the target position. Contrast that to aiming the common ancestor then issuing several commands to ascend the hierarchy, some to skip unrelated branches and then some last ones to descend and skip towards the target position.
 
+# Back to normal mode
 
+## General behavior
+
+When transitioning to 
+
+## Typing characters not bound to struct commands
+
+When typing characters not bound to struct commands (not "(" for example) the cursor would move to the closest insertion point and the selection would collapse. It means that unlike a regular text editor it would not delete the selection content.
+
+```
+(a |b¦ c) -(text-mode)> (a | b c)
+(a ¦b| c) -(text-mode)> (a b | c)
+```
+
+# Other struct commans
+## Raise
+## Split
+## Bubble
+Also known as convolute but I think *bubble* is a better name.
+```
+(let [] (if test |then| else)) -(bubble)> (if test |(let [] then)| else) 
+(if test (let [] |then|) else) -(bubble)> (let [] |(if test then else)|)
+```
+The broadening of the selection is to allow repeated bubbling.
+
+Another way to implement that would require a bubble mode with some visualization, denoted here by angle brackets.  
+```
+(let [] (if test |then| else))
+ -(bubble)>
+(let [] <(if test |then| else)>) 
+ -(expand up)> 
+<(if test |(let [] then)| else)>
+ -(bobble)> ;-) or bubble or esc
+(if test |(let [] then)| else)
+```
+
+The interesting feature of the bubble mode would be to allow easy bubbling down (eg narrowing a let to a specific *nested* branch. All of this while piggy backing the regular moves/selections.
+
+```
+(let [] |(if a (if b c d) e)¦)
+-(bubble)>
+<(let [] |(if a (if b c d) e)¦)>
+-(es-down)>
+(<(let [] |if a (if b c d) e¦)>)
+-(es-down)>
+(<(let [] |if¦)> a (if b c d) e)
+-(right)>
+(if <(let [] | )> a (if b c d) e)
+-(right (Nx))>
+(if <(let [] | )> a (if b <(let [] ¦c|)> d) e)
+```
+
+So, basically the bubble would surround the selection until you pop it.
 
 # ...
 ```
