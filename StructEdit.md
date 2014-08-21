@@ -68,6 +68,9 @@ down performs ??? (rewind selection history?)
 (f (a b)) ¦c¦ -(mv-left)> (f (a b) |c¦) -(mv-up)> |c¦ (f (a b))
 ```
 
+# Killing siblings
+Backspace and Delete, does not change selection (do they change cursor end?)
+
 # Leafing through the structure
 One controversial behavior of this proposal is that when the selection moves or the selected nodes are displaced it's done step by step because a traversal of leaves and insertion points is performed instead of trying to spare some moves by skipping whole branches at a time.
 
@@ -77,12 +80,22 @@ This approach leverages the fact that keypress events repeat when the keys are k
 
 # Back to normal mode
 
-## General behavior
+## Esc
+Back to normal mode, selection unchanged.
 
-When transitioning to 
+```
+(a |b¦ c) -(esc)> (a |b¦ c)
+```
+
+## Space
+Space deletes the selection prior to going back to normal mode.
+
+```
+(a |b¦ c) -(space)> (a | c)
+(a | b c) -(space)> (a | b c)
+```
 
 ## Typing characters not bound to struct commands
-
 When typing characters not bound to struct commands (not "(" for example) the cursor would move to the closest insertion point and the selection would collapse. It means that unlike a regular text editor it would not delete the selection content.
 
 ```
@@ -90,7 +103,7 @@ When typing characters not bound to struct commands (not "(" for example) the cu
 (a ¦b| c) -(text-mode)> (a b | c)
 ```
 
-# Other struct commans
+# Other struct commands
 ## Raise
 ## Split
 ## Bubble
