@@ -69,7 +69,23 @@ down performs ??? (rewind selection history?)
 ```
 
 # Killing siblings
-Backspace and Delete, does not change selection (do they change cursor end?)
+## Backspace/Delete: delete-left/delete-right
+```
+(a b ¦c¦) -(delete-left)> (a |c¦) -(delete-left)> (|c¦) -(delete-left)> (|c¦)
+(a b | c) -(delete-left)> (a | c) -(delete-left)> (| c) -(delete-left)> (| c)
+(¦a¦ b c) -(delete-right)> (|a¦ c) -(delete-right)> (|a¦) -(delete-right)> (|a¦)
+(| a b c) -(delete-right)> (| b c) -(delete-right)> (| c) -(delete-right)> (|) -(delete-right)> (|)
+```
+They don't change the cursor end.
+
+## Shift + Backspace/Delete: delete-lefts/delete-rights
+```
+(a b ¦c¦) -(delete-lefts)> (|c¦) -(delete-lefts)> (|c¦)
+(a b | c) -(delete-lefts)> (| c) -(delete-lefts)> (| c)
+(¦a¦ b c) -(delete-rights)> (|a¦) -(delete-rights)> (|a¦)
+(| a b c) -(delete-rights)> (|) -(delete-rights)> (|)
+```
+They don't change the cursor end.
 
 # Leafing through the structure
 One controversial behavior of this proposal is that when the selection moves or the selected nodes are displaced it's done step by step because a traversal of leaves and insertion points is performed instead of trying to spare some moves by skipping whole branches at a time.
