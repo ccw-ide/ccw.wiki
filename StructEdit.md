@@ -25,10 +25,10 @@ This sequence of lefts demonstrates several behaviors:
 
 right works in a symmetric manner.
 
-## Up: move cursor to before/after the parent
+## Up: move cursor to the parent inner and outer boundaries
 ```
-(a b (d |e¦) f) -(up)> (a b | (d e) f) -(up)> | (a b (d e) f)
-(a b (d ¦e|) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f) | 
+(a b (d |e¦) f) -(up)> (a b (| d e) f) -(up)> (a b | (d e) f) -(up)> (| a b (d e) f) -(up)> | (a b (d e) f)
+(a b (d ¦e|) f) -(up)> (a b (d e |) f) -(up)> (a b (d e) | f) -(up)> (a b (d e) f |) -(up)> (a b (d e) f) | 
 ```
 Those examples demonstrate that the bias must be stored and can't be always reconstructed from the selection (when it's collapsed right after a move left/right for example).
 
@@ -61,11 +61,11 @@ down performs ??? (rewind selection history?)
 (a |b c¦) -(mv-left)> (|b c¦ a) -(mv-left)> |b c¦ (a)
 (a b) |c¦ -(mv-left)> (a b |c¦) -(mv-left)> (a |c¦ b) -(mv-left)> (|c¦ a b) -(mv-left)> |c¦ (a b)
 ```
-## Move before/after parent
+## Move to parent inner/outer boundaries
 ```
-(a b) ¦c¦ -(mv-left)> (a b |c¦) -(mv-up)> |c¦ (a b)
-(f (a b)) ¦c¦ -(mv-left)> (f (a b) |c¦) -(mv-left)> (f (a b |c¦)) -(mv-up)> (f |c¦ (a b)) -(mv-up)> |c¦ (f (a b)) ; the second mv-left is useless, just to illustrate that there's more than one way to do it
-(f (a b)) ¦c¦ -(mv-left)> (f (a b) |c¦) -(mv-up)> |c¦ (f (a b))
+(a b) ¦c¦ -(mv-left)> (a b |c¦) -(mv-up)> (|c¦ a b) -(mv-up)> |c¦ (a b)
+(f (a b)) ¦c¦ -(mv-left)> (f (a b) |c¦) -(mv-left)> (f (a b |c¦)) -(mv-up)> (f (|c¦ a b)) -(mv-up)> (f |c¦ (a b)) -(mv-up)> (|c¦ f (a b)) -(mv-up)> |c¦ (f (a b)) ; the second mv-left is useless, just to illustrate that there's more than one way to do it
+(f (a b)) ¦c¦ -(mv-left)> (f (a b) |c¦) -(mv-up)> (|c¦ f (a b)) -(mv-up)> |c¦ (f (a b))
 ```
 
 # Killing siblings
