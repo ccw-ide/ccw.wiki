@@ -125,23 +125,23 @@ When typing characters not bound to struct commands (not "(" for example) the cu
 ## Bubble
 Also known as convolute but I think *bubble* is a better name.
 ```
-(let [] (if test ¦then¦ else)) -(bubble)> (if test ¦(let [] then)¦ else) 
-(if test (let [] ¦then¦) else) -(bubble)> (let [] ¦(if test then else)¦)
+(let [] (if test |then| else)) -(bubble)> (if test |(let [] then)| else) 
+(if test (let [] |then|) else) -(bubble)> (let [] |(if test then else)|)
 ```
 The broadening of the selection is to allow repeated bubbling.
 
 Another way to implement that would require a bubble mode with some visualization, denoted here by angle brackets.  
 ```
-(let [] (if test ¦then¦ else))
+(let [] (if test |then| else))
  -(bubble)>
-(let [] <(if test ¦then¦ else)>) 
+(let [] <(if test |then| else)>) 
  -(expand up)> 
-<(if test ¦(let [] then)¦ else)>
+<(if test |(let [] then)| else)>
  -(bobble)> ;-) or bubble or esc
-(if test ¦(let [] then)¦ else)
+(if test |(let [] then)| else)
 ```
 
-The interesting feature of the bubble mode would be to allow easy bubbling down (eg narrowing a let to a specific *nested* branch. All of this while piggy backing the regular moves/selections.
+The interesting feature of the bubble mode would be to allow easy bubbling down (eg narrowing a let to a specific *nested* branch). All of this while piggy backing the regular moves/selections.
 
 ```
 (let [] ¦(if a (if b c d) e)|)
