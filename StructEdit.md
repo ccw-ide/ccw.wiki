@@ -10,7 +10,7 @@ The transition from struct mode to normal mode happens when the user enters text
 
 The biggest difference between normal mode and struct mode is the behaviour of the arrow keys. Here is how left works in struct mode.
 
-# Moving the cursor/selection
+# Moving the cursor, selection
 These commands could be bound to arrow keys without modifiers.
 
 ## Left/right: traversing leaves and insertion points
