@@ -8,7 +8,7 @@ The transition from normal mode to struct mode happens when a command establishe
 
 The transition from struct mode to normal mode happens when the user enters text or performs a text-altering non-struct command (eg paste).
 
-The biggest difference between normal mode and struct mode is the behaviour of the arrow keys. Here is how left works in struct mode.
+The biggest difference between normal mode and struct mode is the behaviour of the arrow keys.
 
 # Moving the focus
 
