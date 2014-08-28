@@ -36,17 +36,17 @@ Those examples demonstrate that the bias must be stored and can't be always reco
 down performs ??? (rewind selection history?)
 
 # With Shift
-## Expand/shrink selection: left/right
+## Expand/shrink selection: es-left/es-right
 ```
 (a ¦b| c) -(es-left)> (¦a b| c) -(right)> (|a b¦ c) -(es-right)> (|a b c¦) -(es-left)> (|a b¦ c) 
 ```
 
-## Expand: up
+## Expand: es-up
 ```
 (a b¦ c) -(es-up)> (a |b¦ c) -(es-up)> (|a b c¦) -(es-up)> |(a b c)¦
 ```
 
-## Select children and narrow: down
+## Select children and narrow: es-down
 ```
 ¦(a b c)| -(es-down)> (¦a b c|) -(es-down)> (¦a| b c) -(es-down)> (¦ a b c)
 |(a b c)¦ -(es-down)> (|a b c¦) -(es-down)> (a b |c¦) -(es-down)> (a b c ¦)
@@ -55,13 +55,13 @@ down performs ??? (rewind selection history?)
 ```
 
 # With Cmd
-## Move selected nodes: left/right
+## Move selected nodes: mv-left/mv-right
 ```
 (a b ¦c|) -(mv-left)> (a ¦c| b) -(mv-left)> (¦c| a b) -(mv-left)> ¦c| (a b)
 (a ¦b c|) -(mv-left)> (¦b c| a) -(mv-left)> ¦b c| (a)
 (a b) ¦c| -(mv-left)> (a b ¦c|) -(mv-left)> (a ¦c| b) -(mv-left)> (¦c| a b) -(mv-left)> ¦c| (a b)
 ```
-## Move to parent inner/outer boundaries
+## Move to parent inner/outer boundaries: mv-up
 ```
 (a b) |c| -(mv-left)> (a b ¦c|) -(mv-up)> (¦c| a b) -(mv-up)> ¦c| (a b)
 (f (a b)) |c| -(mv-left)> (f (a b) ¦c|) -(mv-left)> (f (a b ¦c|)) -(mv-up)> (f (¦c| a b)) -(mv-up)> (f ¦c| (a b)) -(mv-up)> (¦c| f (a b)) -(mv-up)> ¦c| (f (a b)) ; the second mv-left is useless, just to illustrate that there's more than one way to do it
@@ -96,14 +96,14 @@ This approach leverages the fact that keypress events repeat when the keys are k
 
 # Back to normal mode
 
-## Esc
+## Esc: esc
 Back to normal mode, selection unchanged.
 
 ```
 (a ¦b| c) -(esc)> (a ¦b| c)
 ```
 
-## Space
+## Space: space
 Space deletes the selection prior to going back to normal mode.
 
 ```
@@ -122,7 +122,7 @@ When typing characters not bound to struct commands (not "(" for example) the cu
 # Other struct commands
 ## Raise
 ## Split
-## Bubble
+## Bubble: bubble/bobble
 Also known as convolute but I think *bubble* is a better name.
 ```
 (let [] (if test |then| else)) -(bubble)> (if test |(let [] then)| else) 
