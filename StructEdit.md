@@ -10,7 +10,9 @@ The transition from struct mode to normal mode happens when the user enters text
 
 The biggest difference between normal mode and struct mode is the behaviour of the arrow keys. Here is how left works in struct mode.
 
-# Without modifier keys
+# Moving the cursor/selection
+These commands could be bound to arrow keys without modifiers.
+
 ## Left/right: traversing leaves and insertion points
 
 ```
@@ -35,7 +37,9 @@ Those examples demonstrate that the bias must be stored and can't be always reco
 ## TBD: down
 down performs ??? (rewind selection history?)
 
-# With Shift
+# Expand/shrink selection
+These commands could be bound to shift + arrow keys.
+
 ## Expand/shrink selection: es-left/es-right
 ```
 (a ¦b| c) -(es-left)> (¦a b| c) -(right)> (|a b¦ c) -(es-right)> (|a b c¦) -(es-left)> (|a b¦ c) 
@@ -54,7 +58,9 @@ down performs ??? (rewind selection history?)
  -(es-down)> ((¦a| b) c) -(es-down)> ((¦ a b) c)
 ```
 
-# With Cmd
+# Moving the selection content
+These commands could be bound to cmd/ctrl + arrow keys.
+
 ## Move selected nodes: mv-left/mv-right
 ```
 (a b ¦c|) -(mv-left)> (a ¦c| b) -(mv-left)> (¦c| a b) -(mv-left)> ¦c| (a b)
