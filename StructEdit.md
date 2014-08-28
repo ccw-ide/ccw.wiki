@@ -172,8 +172,13 @@ So, basically the bubble would surround the selection until you pop it.
 
 Bubbling also offers limited help when threading a form:
 ```
-(-> (assoc |m¦ :k 42)) -(bubble)> (-> <(assoc |m¦ :k 42)>) -(right)> (-> m <(assoc ¦ :k 42)>)
--(bobble)> (-> m (assoc ¦ :k 42))
+(-> (assoc |m¦ :k 42))
+-(bubble)>
+(-> <(assoc |m¦ :k 42)>)
+-(right)>
+(-> m <(assoc ¦ :k 42)>)
+-(bobble)>
+(-> m (assoc ¦ :k 42))
 ```
 
 # ...
