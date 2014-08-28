@@ -154,10 +154,18 @@ The interesting feature of the bubble mode would be to allow easy bubbling down 
 -(right)>
 (if <(let [] | )> a (if b c d) e)
 -(right (Nx))>
-(if <(let [] | )> a (if b <(let [] ¦c|)> d) e)
+(if a (if b <(let [] ¦c|)> d) e)
+-(bobble)>
+(if a (if b (let [] ¦c|) d) e)
 ```
 
 So, basically the bubble would surround the selection until you pop it.
+
+Bubbling also offers limited help when threading a form:
+```
+(-> (assoc ¦m| :k 42)) -(bubble)> (-> <(assoc ¦m| :k 42)>) -(right)> (-> m <(assoc | :k 42)>)
+-(bobble)> (-> m (assoc | :k 42))
+```
 
 # ...
 ```
