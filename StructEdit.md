@@ -12,7 +12,7 @@ The biggest difference between normal mode and struct mode is the behaviour of t
 
 # Moving the focus
 
-'Focus' is an extension of the traditional 'cursor' notion found in text editors. The focus can be on an insertion point (blinking cursor at a sensible position to type text) or a selected text (remembering if the text was selected from the left or from the right).
+`Focus` is an extension of the traditional `cursor` notion found in text editors. The focus can be on an `insertion point` (blinking cursor at a sensible position to type text) or a `text selection` (remembering if the text was selected from the left or from the right).
 
 These commands could be bound to arrow keys without modifiers.
 
