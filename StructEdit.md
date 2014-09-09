@@ -113,11 +113,12 @@ Back to normal mode, selection unchanged.
 ```
 
 ## Space: space
-Space deletes the selection prior to going back to normal mode.
+Space deletes the selection and stays in struct mode.
+If the selection was empty go back to normal mode.
 
 ```
-(a ¦b| c) -(space)> (a ¦ c)
-(a ¦ b c) -(space)> (a ¦ b c)
+(a ¦b| c) -(space)> (a ¦ c) ; still in struct mode
+(a ¦ b c) -(space)> (a ¦ b c) ; in normal mode
 ```
 
 ## Typing characters not bound to struct commands
@@ -131,6 +132,13 @@ When typing characters not bound to struct commands (not "(" for example) the cu
 # Other struct commands
 ## Raise
 ## Split
+Split is also bound to all closing symbols `)` `]` and `}`.
+```
+(a ¦ b) -(split)> (a) ¦ (b)
+(a ¦b| c) -(split)> (a) ¦b| (c)
+(a ¦b c|) -(split)> (a) ¦b c|
+(a b ¦) -(split)> (a b) ¦
+```
 ## Bubble: bubble/bobble
 Also known as convolute but I think *bubble* is a better name.
 ```
