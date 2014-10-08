@@ -203,3 +203,15 @@ up (3x)
 raise
 |(if a b (let [foo bar] c))¦
 ```
+
+# ...
+```
+(a |b|| c)
+type "x"
+(a x| ¦b¦ c)
+type "y"
+(a xy| ¦b¦ c)
+type space or right
+(a xy ||b| c)
+```
+
