@@ -1,5 +1,6 @@
 * [[Contributors | Contributors]]
 * [[FAQ | FAQ]]
+* [[Roadmap | Roadmap]]
 
 * [[Om-Tutorial | DNolen's Om tutorial adapted to Counterclockwise]]
 * [[Launching-projects-with-Leiningen | Launching Projects with Leiningen]]
