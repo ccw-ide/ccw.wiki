@@ -1,5 +1,3 @@
-# The project content ( issues, wiki ) is moving to Github. It will not be possible to update issues for a while, sorry.
-
 # Presentation
 **Counterclockwise** is an Eclipse plugin helping develop solutions with [Clojure](http://clojure.org/).
 
@@ -31,8 +29,3 @@
 
 # Related projects
 For instructions on using clojure with all major IDEs, please follow this link: [Getting starded with clojure](http://www.assembla.com/wiki/show/clojure/Getting_Started)
-
-# Old announces
-## Appeal for funding Laurent Petit's attendance to (clojure/conj 2011)
-### [Story & motivations - update: the goal has been reached!](ConjTripFunding.md)
-&lt;wiki:gadget url="http://ccw.cgrand.net/gadget/conjfunding\_tweet.xml" border="0" height="20" width="150"/&gt; 
