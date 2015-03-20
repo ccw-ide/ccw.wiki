@@ -3,11 +3,7 @@
 
 **Installing Counterclockwise and starting testing/developing in clojure is really just a matter of minutes!**
 
-# The project content ( issues, wiki ) is moving to Github. It will not be possible to update issues for a while, sorry.
-
 #  **ANNOUNCE** 
-
-# The project content ( issues, wiki ) is moving to Github. It will not be possible to update issues for a while, sorry.
 
   * **STABLE RELEASE 0.31.1 (as of 2014/12/04) (see the [corresponding Change Log](http://doc.ccw-ide.org/ChangeLog.html#_changes_between_counterclockwise_0_31_0_and_0_31_1) for detail)**
   * **SPONSORSHIP !! Cognitect (http://cognitect.com/) is sponsoring Counterclockwise development! http://bit.ly/yrN8Uk**
