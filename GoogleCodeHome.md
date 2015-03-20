@@ -18,14 +18,14 @@
 
   * Mailing lists : [Users google group](http://groups.google.com/group/clojuredev-users)   |   [Developers google group](http://groups.google.com/group/clojuredev-devel)
 
-  * [FAQ - Frequently Asked Questions](FAQ.md)
-  * [TroubleShooting](TroubleShooting.md)
+  * [FAQ - Frequently Asked Questions](FAQ)
+  * [TroubleShooting](TroubleShooting)
   * [Install\_Counterclockwise\_plugin Installation / Feature description / Documentation](http://doc.ccw-ide.org/)
 
   * [Contributing](https://github.com/laurentpetit/ccw/blob/master/CONTRIBUTING.md)
   * [Source code repository (Github)](http://github.com/laurentpetit/ccw)
 
-  * [Screenshots](ScreenShots.md)
+  * [Screenshots](ScreenShots)
 
 # Related projects
 For instructions on using clojure with all major IDEs, please follow this link: [Getting starded with clojure](http://www.assembla.com/wiki/show/clojure/Getting_Started)
