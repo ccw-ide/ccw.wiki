@@ -1,4 +1,4 @@
-* [[HomeGoogleCode | Project Presentation]]
+* [[GoogleCodeHome | Project Presentation]]
 
 * [[Contributors | Contributors]]
 * [[FAQ | FAQ]]
