@@ -24,4 +24,4 @@
   * [Screenshots](ScreenShots)
 
 # Related projects
-For instructions on using clojure with all major IDEs, please follow this link: [Getting starded with clojure](http://dev.clojure.org/display/doc/Getting+Started)
+For instructions on using clojure with all major IDEs, please follow this link: [Getting started with clojure](http://dev.clojure.org/display/doc/Getting+Started)
