@@ -5,7 +5,7 @@
 
 #  **ANNOUNCE** 
 
-  * **STABLE RELEASE 0.31.1 (as of 2014/12/04) (see the [corresponding Change Log](http://doc.ccw-ide.org/ChangeLog.html#_changes_between_counterclockwise_0_31_0_and_0_31_1) for detail)**
+  * **STABLE RELEASE 0.32.0 (as of 2015/07/29) (see the [corresponding Change Log](http://doc.ccw-ide.org/ChangeLog.html#_changes_between_counterclockwise_0_31_1_and_0_32_0) for detail)**
   * **SPONSORSHIP !! Cognitect (http://cognitect.com/) is sponsoring Counterclockwise development! http://bit.ly/yrN8Uk**
 
 # Quick links
