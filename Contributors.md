@@ -1,4 +1,4 @@
-Contributors to Counterclockwise, sorted by name (ascending alphabetical order):
+Contributors to Counterclockwise, not sorted in any particular order:
 
   * Jean-Fancois Brouillet
   * Chas Emerick
@@ -14,6 +14,7 @@ Contributors to Counterclockwise, sorted by name (ascending alphabetical order):
   * Dale Thatcher
   * Manuel Woelker
   * Zhang Yaokun
+  * Andrea Richiardi
 
 Some code borrowed from other projects:
 
@@ -22,4 +23,4 @@ Some code borrowed from other projects:
   * lein-ubersource ( https://github.com/puppetlabs/lein-ubersource )
 
 Because contributions are not always code contributions:
-  * Andrea Richiardi (File Issue, and find how to fix it!) (arichiardi on github)
+  Alex Fowler (File Issue, and find how to fix it!) (noncom on github)
