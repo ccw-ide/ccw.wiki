@@ -23,4 +23,5 @@ Some code borrowed from other projects:
   * lein-ubersource ( https://github.com/puppetlabs/lein-ubersource )
 
 Because contributions are not always code contributions:
-  Alex Fowler (File Issue, and find how to fix it!) (noncom on github)
+
+  * Alex Fowler (File Issue, and find how to fix it!) (noncom on github)
