@@ -871,7 +871,7 @@ And Lot of new features contributed by Tuomas Karkkainen:
     * Same keyboard shortcut as the one for java (e.g. Shift+Alt+Up on Linux)
   1. **Same word highlighting** (only for words that are not already colorized or "fontified")
   1. **Run Tests keyboard shortcut**
-    * Hit Ctrl + T for automatic all of (run-tests) for namespace declared by editor, or namespace with same prefix as namespae declared by editor and ending with -test
+    * Hit Ctrl + T for automatic all of (run-tests) for namespace declared by editor, or namespace with same prefix as namespace declared by editor and ending with -test
     * Change repl background color to red, green or yellow (doesn't compile), based on the results
   1. **Keyboard shortcut for quickly launching a REPL** from a file or from the opened file
     * follows eclipse conventions, e.g. Shift+Alt+X C for running clojure REPL, Shift+Alt+D C for launching clojure REPL in debug mode
